@@ -11,7 +11,7 @@ algolia:
   <head>
     <meta http-equiv="Content-Security-Policy"
           content="default-src 'none';
-                    connect-src https://{{ layout.algolia.appId }}-dsn.algolia.net https://{{ layout.algolia.appId }}-1.algolianet.com https://{{ layout.algolia.appId }}-2.algolianet.com https://{{ layout.algolia.appId }}-3.algolianet.com;
+                    connect-src https://{{ layout.algolia.appId }}-dsn.algolia.net https://{{ layout.algolia.appId }}-1.algolianet.com https://{{ layout.algolia.appId }}-2.algolianet.com https://{{ layout.algolia.appId }}-3.algolianet.com https://va.vercel-scripts.com;
                     font-src data: https://fonts.gstatic.com;
                     img-src 'self' https://avatars2.githubusercontent.com https://avatars.githubusercontent.com https://brew.sh https://github.com;
                     object-src 'none';
@@ -20,7 +20,7 @@ algolia:
                       We could remove the 'unsafe-inline' by externalizing
                       the JavaScript and the end of the page.
                     {% endcomment %}
-                    script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com {%if site.url == "http://localhost:4000" %}'unsafe-eval'{%endif%};
+                    script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://va.vercel-scripts.com {%if site.url == "http://localhost:4000" %}'unsafe-eval'{%endif%};
                     style-src 'self' 'unsafe-inline' https://brew.sh https://cdnjs.cloudflare.com;
                     {%comment%}
                       This is a nice to have but requires changes in
@@ -223,5 +223,9 @@ algolia:
             referrerpolicy="no-referrer"
             onload="loadSearch('{{ page.lang }}', '{{ page.search_site }}')"
             async></script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
